@@ -1,0 +1,110 @@
+name: Outdoor dimmer plug
+products:
+  - id: hxbkskojmad4iuxr
+    manufacturer: ELEGRP
+    model: Outdoor Dimmer Plug
+    model_id: PQR21
+entities:
+  - entity: light
+    name: Outlet 1
+    dps:
+      - id: 1
+        type: boolean
+        name: switch
+      - id: 2
+        type: integer
+        name: brightness
+        range:
+          min: 10
+          max: 1000
+      - id: 109
+        type: string
+        name: mcu_version
+        optional: true
+      - id: 113
+        type: string
+        name: firmware_version
+        optional: true
+  - entity: switch
+    class: outlet
+    translation_key: outlet_x
+    translation_placeholders:
+      x: "2"
+    dps:
+      - id: 7
+        type: boolean
+        name: switch
+  - entity: number
+    name: Minimum brightness
+    category: config
+    icon: "mdi:brightness-4"
+    dps:
+      - id: 3
+        type: integer
+        name: value
+        unit: "%"
+        range:
+          min: 0
+          max: 500
+        mapping:
+          - scale: 10
+  - entity: time
+    translation_key: timer_x
+    translation_placeholders:
+      x: "1"
+    category: config
+    dps:
+      - id: 6
+        type: integer
+        name: second
+        range:
+          min: 0
+          max: 86399
+  - entity: time
+    translation_key: timer_x
+    translation_placeholders:
+      x: "2"
+    category: config
+    dps:
+      - id: 12
+        type: integer
+        name: second
+        range:
+          min: 0
+          max: 86399
+  - entity: select
+    name: Fade on speed
+    icon: "mdi:transition"
+    category: config
+    dps:
+      - id: 103
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Immediate
+            value: Immediate
+          - dps_val: Fast
+            value: Fast
+          - dps_val: Medium
+            value: Medium
+          - dps_val: Slow
+            value: Slow
+  - entity: select
+    name: Fade off speed
+    icon: "mdi:transition"
+    category: config
+    dps:
+      - id: 104
+        type: string
+        name: option
+        optional: true
+        mapping:
+          - dps_val: Immediate
+            value: Immediate
+          - dps_val: Fast
+            value: Fast
+          - dps_val: Medium
+            value: Medium
+          - dps_val: Slow
+            value: Slow
